@@ -1,0 +1,278 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);padding:0 16px 24px 16px}
+.nav{display:flex;gap:3px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.4rem;flex-wrap:wrap}
+.nb{padding:8px 15px;font-size:13px;border:none;background:none;cursor:pointer;color:var(--color-text-secondary);border-bottom:2px solid transparent;margin-bottom:-1px;font-family:var(--font-sans)}
+.nb.on{color:#185FA5;border-bottom-color:#185FA5;font-weight:600}
+.pg{display:none}.pg.on{display:block}
+.intro{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem;border-left:4px solid #E8820C}
+.intro p{font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.ib{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.ib h3{font-size:15px;font-weight:600;margin-bottom:.4rem}
+.ib p,.ib li{font-size:14px;color:var(--color-text-secondary);line-height:1.65}
+.ib ul{padding-left:1.1rem}.ib li{margin-bottom:.2rem}
+.merke{border-left:3px solid #185FA5;background:#E6F1FB;color:#0C447C;border-radius:0 6px 6px 0;padding:.75rem 1rem;margin-bottom:1rem;font-size:14px;line-height:1.6}
+.merke.gruen{border-left-color:#3B6D11;background:#EAF3DE;color:#27500A}
+.def-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem}
+.def-card{border-radius:var(--border-radius-lg);padding:.8rem 1rem;font-size:13px;line-height:1.65}
+.def-card.aw{background:#FAECE7;border:0.5px solid #F0997B}
+.def-card.er{background:#EAF3DE;border:0.5px solid #97C459}
+.def-card .def-title{font-weight:700;font-size:14px;margin-bottom:.35rem}
+.def-card.aw .def-title{color:#993C1D}
+.def-card.er .def-title{color:#3B6D11}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem}
+.cc{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem}
+.ct{font-size:12px;font-weight:600;margin-bottom:.4rem;padding:3px 8px;border-radius:4px;display:inline-block}
+.cc.aw .ct{background:#FAECE7;color:#993C1D}
+.cc.er .ct{background:#EAF3DE;color:#3B6D11}
+.cc li{font-size:13px;color:var(--color-text-secondary);margin-bottom:.2rem}
+.gf-box{margin-top:.6rem;background:var(--color-background-secondary);border-radius:4px;padding:.5rem .65rem;font-size:12px;color:var(--color-text-secondary);border-left:2px solid #BBBBBB;line-height:1.55}
+.tk-mini{border:0.5px solid var(--color-border-secondary);border-radius:6px;overflow:hidden;margin-top:.5rem}
+.tk-name{padding:4px 8px;font-size:11px;font-weight:500;text-align:center;color:#fff}
+.tk-sh{display:grid;grid-template-columns:1fr 1fr;background:#E6F1FB}
+.tks{padding:3px 6px;font-size:10px;font-weight:600;color:#0C447C;border-right:1.5px solid #185FA5;border-bottom:0.5px solid #BBBBBB}
+.tkh{padding:3px 6px;font-size:10px;font-weight:600;color:#0C447C;text-align:right;border-bottom:0.5px solid #BBBBBB}
+.tk-row{display:grid;grid-template-columns:1fr 1fr}
+.tkc{padding:4px 6px;font-size:11px;border-right:1.5px solid #185FA5;min-height:22px}
+.tkc.r{border-right:none;text-align:right;color:#888}
+.tkc.bold{font-weight:600}
+.tk-foot{padding:3px 6px;font-size:10px;color:#555;background:var(--color-background-secondary);border-top:0.5px solid #BBBBBB;font-style:italic}
+.ek-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.ek-card{border-radius:var(--border-radius-lg);padding:.75rem 1rem;font-size:13px;line-height:1.6}
+.ek-card.minus{background:#FAECE7;border:0.5px solid #F0997B}
+.ek-card.plus{background:#EAF3DE;border:0.5px solid #97C459}
+.ek-card .ek-title{font-weight:600;margin-bottom:.3rem;font-size:13px}
+.ek-card.minus .ek-title{color:#993C1D}
+.ek-card.plus .ek-title{color:#3B6D11}
+.prog{display:flex;gap:4px;margin-bottom:1.25rem}
+.ps{height:3px;flex:1;border-radius:2px;background:var(--color-border-tertiary)}
+.ps.done{background:#185FA5}
+.etitle{font-size:16px;font-weight:600;margin-bottom:.25rem}
+.esub{font-size:13px;color:var(--color-text-secondary);margin-bottom:1.1rem;line-height:1.5}
+.wortkasten{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.75rem 1rem;margin-bottom:1.1rem}
+.wortkasten-lbl{font-size:11px;font-weight:600;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.6rem}
+.wortbtn{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;font-size:13px;font-weight:500;border:1.5px solid #185FA5;border-radius:20px;cursor:pointer;background:var(--color-background-primary);color:#185FA5;user-select:none;margin:0 5px 6px 0;transition:background .12s,color .12s}
+.wortbtn:hover{background:#E6F1FB}
+.wortbtn.selected{background:#185FA5;color:#fff;border-color:#185FA5}
+.wortbtn.used{opacity:.35;pointer-events:none;border-style:dashed}
+.satz{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;margin-bottom:.65rem;font-size:15px;line-height:1.8}
+.satz-nr{font-size:11px;font-weight:600;color:var(--color-text-tertiary);min-width:22px}
+.luecke{min-width:110px;border-bottom:2px solid #185FA5;padding:3px 8px;font-size:14px;font-weight:600;color:#185FA5;cursor:pointer;min-height:26px;display:inline-block;border-radius:4px 4px 0 0;background:rgba(24,95,165,.05);transition:background .1s}
+.luecke:hover{background:#E6F1FB}
+.luecke.filled{background:#E6F1FB;border-color:#185FA5}
+.luecke.correct{background:#EAF3DE;color:#27500A;border-color:#3B6D11}
+.luecke.wrong{background:#FCEBEB;color:#791F1F;border-color:#E24B4A}
+.gf-pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.9rem}
+.gf-btn{display:inline-flex;align-items:center;padding:7px 13px;font-size:12px;font-weight:500;border:1.5px solid var(--color-border-secondary);border-radius:6px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-primary);user-select:none;transition:all .12s;line-height:1.4}
+.gf-btn:hover{border-color:#185FA5;background:#E6F1FB;color:#185FA5}
+.gf-btn.selected{border-color:#185FA5;background:#185FA5;color:#fff}
+.gf-btn.used{opacity:.3;pointer-events:none}
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:.85rem}
+.tgt{border:2px dashed var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.75rem;min-height:90px;cursor:pointer;transition:border-color .12s}
+.tgt:hover{border-color:#185FA5}
+.tgt.aw{border-color:#F0997B;background:#FAECE7}
+.tgt.aw:hover{border-color:#993C1D}
+.tgt.er{border-color:#97C459;background:#EAF3DE}
+.tgt.er:hover{border-color:#3B6D11}
+.tt{font-size:12px;font-weight:700;margin-bottom:.4rem;display:flex;align-items:center;gap:5px}
+.tgt.aw .tt{color:#993C1D}
+.tgt.er .tt{color:#3B6D11}
+.placed{display:flex;flex-wrap:wrap;gap:4px}
+.pc{padding:4px 10px;font-size:12px;border-radius:4px;cursor:pointer;font-weight:500;border:1px solid transparent}
+.tgt.aw .pc{background:#F5C4B3;color:#712B13;border-color:#F0997B}
+.tgt.er .pc{background:#C0DD97;color:#27500A;border-color:#97C459}
+.pc:hover{filter:brightness(.92)}
+.qc{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin-bottom:.85rem}
+.qnr{font-size:10px;font-weight:700;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem}
+.qt{font-size:14px;font-weight:600;margin-bottom:.65rem;line-height:1.45}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 13px;font-size:13px;border:1.5px solid var(--color-border-secondary);border-radius:6px;cursor:pointer;background:var(--color-background-primary);font-family:var(--font-sans);margin-bottom:5px;transition:border-color .1s,background .1s}
+.opt:hover{border-color:#185FA5;background:#E6F1FB}
+.opt::before{content:"○";font-size:14px;color:var(--color-text-tertiary);flex-shrink:0}
+.opt.c{background:#EAF3DE;border-color:#3B6D11;color:#27500A;pointer-events:none}
+.opt.c::before{content:"✓";color:#3B6D11}
+.opt.w{background:#FCEBEB;border-color:#E24B4A;color:#791F1F;pointer-events:none}
+.opt.w::before{content:"✗";color:#E24B4A}
+.opt.d{pointer-events:none;opacity:.4}
+.opt.d::before{content:"○"}
+.ex{margin-top:.5rem;padding:.55rem .8rem;border-radius:6px;font-size:12px;line-height:1.55;display:none}
+.ex.ok{background:#EAF3DE;color:#27500A;display:block}
+.ex.err{background:#FCEBEB;color:#791F1F;display:block}
+.fb{margin-top:.6rem;padding:.55rem .85rem;border-radius:6px;font-size:13px;display:none;font-weight:500}
+.fb.ok{background:#EAF3DE;color:#27500A;display:block}
+.fb.err{background:#FCEBEB;color:#791F1F;display:block}
+.btn{padding:8px 18px;font-size:13px;border:1.5px solid var(--color-border-secondary);border-radius:6px;cursor:pointer;background:var(--color-background-primary);font-family:var(--font-sans);margin-right:6px;font-weight:500;transition:all .1s}
+.btn:hover{border-color:#185FA5;color:#185FA5}
+.btn.p{background:#185FA5;color:#fff;border-color:#185FA5}
+.btn.p:hover{background:#0F4A8A}
+.sw{text-align:center;padding:1.5rem 1rem;background:var(--color-background-secondary);border-radius:var(--border-radius-lg)}
+.sn{font-size:44px;font-weight:600;color:#185FA5}
+.sl{font-size:13px;color:var(--color-text-secondary);margin-bottom:.4rem}
+.sm{font-size:14px;margin-bottom:1rem}
+</style>
+
+<div class="nav">
+  <button class="nb on" onclick="go('info',this)">Theorie</button>
+  <button class="nb" onclick="go('ex1',this)">Übung 1</button>
+  <button class="nb" onclick="go('ex2',this)">Übung 2</button>
+  <button class="nb" onclick="go('ex3',this)">Übung 3</button>
+</div>
+
+<div class="pg on" id="pg-info">
+  <p style="font-size:17px;font-weight:600;margin-bottom:1rem">Erfolgs- und Bestandskonten unterscheiden</p>
+  <div class="intro">
+    <p>In der letzten Einheit hast du <strong>Bestandskonten</strong> kennengelernt — sie zeigen, was ein Unternehmen besitzt (Aktiva) und was es schuldet (Passiva). Aber Bestandskonten allein beantworten eine wichtige Frage nicht: <em>Warum hat sich das Eigenkapital verändert?</em> Hat das Unternehmen gut gewirtschaftet oder Verlust gemacht?</p>
+    <p style="margin-top:.5rem">Dafür gibt es einen zweiten Kontenkreis: die <strong>Erfolgskonten</strong>. Sie erfassen alle Vorgänge, die das Eigenkapital im Laufe des Jahres verändern — also Aufwendungen und Erträge.</p>
+  </div>
+  <div class="ib">
+    <h3>Zwei Kontenkreise</h3>
+    <p><strong>Bestandskonten</strong> erfassen Vermögen (Aktiva) und Schulden (Passiva) — z. B. Bank, Rohstoffe, Eigenkapital.<br>
+    <strong>Erfolgskonten</strong> erfassen Aufwendungen und Erträge — also alles, was das Eigenkapital im Laufe des Jahres verändert.</p>
+  </div>
+  <div class="merke"><strong>Merke:</strong> Aktiv- und Passivkonten → Bestandskonten &nbsp;|&nbsp; Aufwands- und Ertragskonten → Erfolgskonten</div>
+  <div class="def-box">
+    <div class="def-card aw">
+      <div class="def-title">Aufwendungen</div>
+      <p>Alle Werteverzehre einer Periode, die das <strong>Eigenkapital mindern</strong> — Kosten, die beim Betrieb des Unternehmens entstehen. Buchung im <strong>Soll</strong>.</p>
+    </div>
+    <div class="def-card er">
+      <div class="def-title">Erträge</div>
+      <p>Alle Wertzuflüsse einer Periode, die das <strong>Eigenkapital erhöhen</strong> — Einnahmen, die das Unternehmen durch seine Tätigkeit erzielt. Buchung im <strong>Haben</strong>.</p>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="cc aw">
+      <span class="ct">Beispiele für Aufwendungen</span>
+      <ul style="margin-top:.4rem">
+        <li>Verbrauch von Rohstoffen</li>
+        <li>Löhne und Gehälter</li>
+        <li>Mietaufwendungen</li>
+        <li>Abschreibungen</li>
+        <li>Zinsaufwendungen</li>
+      </ul>
+      <div class="gf-box"><strong>Geschäftsfall:</strong><br>Zahlung von Gehältern durch Banküberweisung — 25.000 €</div>
+      <div class="tk-mini">
+        <div class="tk-name" style="background:#993C1D">Gehälter (Aufwandskonto)</div>
+        <div class="tk-sh"><div class="tks">S</div><div class="tkh">H</div></div>
+        <div class="tk-row"><div class="tkc bold">Bank 25.000</div><div class="tkc r">—</div></div>
+        <div class="tk-foot">Aufwand → Buchung im Soll · EK sinkt</div>
+      </div>
+    </div>
+    <div class="cc er">
+      <span class="ct">Beispiele für Erträge</span>
+      <ul style="margin-top:.4rem">
+        <li>Umsatzerlöse</li>
+        <li>Mieteinnahmen</li>
+        <li>Guthabenzinsen</li>
+        <li>Provisionserträge</li>
+        <li>Steuererstattungen</li>
+      </ul>
+      <div class="gf-box"><strong>Geschäftsfall:</strong><br>Verkauf von Waren auf Ziel (Rechnung) — 60.000 €</div>
+      <div class="tk-mini">
+        <div class="tk-name" style="background:#3B6D11">Umsatzerlöse (Ertragskonto)</div>
+        <div class="tk-sh"><div class="tks">S</div><div class="tkh">H</div></div>
+        <div class="tk-row"><div class="tkc" style="color:#888">—</div><div class="tkc r bold">Ford. a.LL 60.000</div></div>
+        <div class="tk-foot">Ertrag → Buchung im Haben · EK steigt</div>
+      </div>
+    </div>
+  </div>
+  <div class="ib">
+    <h3>Warum beeinflussen Aufwendungen und Erträge das Eigenkapital?</h3>
+    <p>Das Eigenkapital zeigt, wie viel des Vermögens den Eigentümern gehört. Jeder Vorgang, der das Vermögen verändert, ohne dass gleichzeitig eine Schuld entsteht oder wegfällt, verändert daher auch das Eigenkapital:</p>
+  </div>
+  <div class="ek-box">
+    <div class="ek-card minus">
+      <div class="ek-title">⬇ Aufwendungen senken das EK</div>
+      <p>Bei der Gehaltszahlung fließen 25.000 € vom Bankkonto ab — aber es entsteht keine neue Forderung. Das Vermögen sinkt, ohne dass eine Schuld wegfällt.<br><strong>→ Eigenkapital sinkt.</strong></p>
+    </div>
+    <div class="ek-card plus">
+      <div class="ek-title">⬆ Erträge erhöhen das EK</div>
+      <p>Beim Zielverkauf entsteht eine Forderung über 60.000 € — also neues Vermögen. Dem steht keine neue Schuld gegenüber.<br><strong>→ Eigenkapital steigt.</strong></p>
+    </div>
+  </div>
+  <div class="merke gruen"><strong>Merke:</strong> Aufwendungen &gt; Erträge → <strong>Verlust</strong> → EK sinkt &nbsp;|&nbsp; Erträge &gt; Aufwendungen → <strong>Gewinn</strong> → EK steigt</div>
+  <button class="btn p" onclick="go('ex1',document.querySelectorAll('.nb')[1])">Zu den Übungen →</button>
+</div>
+
+<div class="pg" id="pg-ex1">
+  <div class="prog"><div class="ps done"></div><div class="ps"></div><div class="ps"></div></div>
+  <div class="etitle">Übung 1 – Lückentext</div>
+  <div class="esub">Wähle zuerst einen Begriff aus dem Wortkasten (er leuchtet blau auf), dann klicke auf die passende Lücke im Text.</div>
+  <div class="wortkasten">
+    <div class="wortkasten-lbl">Wortkasten — klicke einen Begriff an:</div>
+    <div id="chips">
+      <button class="wortbtn" onclick="selC(this)" data-w="Erträge">Erträge</button>
+      <button class="wortbtn" onclick="selC(this)" data-w="Eigenkapital">Eigenkapital</button>
+      <button class="wortbtn" onclick="selC(this)" data-w="Soll">Soll</button>
+      <button class="wortbtn" onclick="selC(this)" data-w="Bestandskonten">Bestandskonten</button>
+      <button class="wortbtn" onclick="selC(this)" data-w="Gewinn">Gewinn</button>
+      <button class="wortbtn" onclick="selC(this)" data-w="Aufwendungen">Aufwendungen</button>
+      <button class="wortbtn" onclick="selC(this)" data-w="Erfolgskonten">Erfolgskonten</button>
+      <button class="wortbtn" onclick="selC(this)" data-w="Haben">Haben</button>
+    </div>
+  </div>
+  <div id="luecken" style="line-height:2.4">
+    <div class="satz"><span class="satz-nr">(1)</span><span>Konten für Vermögen und Schulden heißen</span><span class="luecke" data-a="Bestandskonten" onclick="fillS(this)">___________</span><span>.</span></div>
+    <div class="satz"><span class="satz-nr">(2)</span><span>Konten für den Erfolg heißen</span><span class="luecke" data-a="Erfolgskonten" onclick="fillS(this)">___________</span><span>.</span></div>
+    <div class="satz"><span class="satz-nr">(3)</span><span>EK mindernde Werteverzehre heißen</span><span class="luecke" data-a="Aufwendungen" onclick="fillS(this)">___________</span><span>.</span></div>
+    <div class="satz"><span class="satz-nr">(4)</span><span>EK erhöhende Wertzuflüsse heißen</span><span class="luecke" data-a="Erträge" onclick="fillS(this)">___________</span><span>.</span></div>
+    <div class="satz"><span class="satz-nr">(5)</span><span>Aufwendungen werden im</span><span class="luecke" data-a="Soll" onclick="fillS(this)">___________</span><span>, Erträge im</span><span class="luecke" data-a="Haben" onclick="fillS(this)">___________</span><span>gebucht.</span></div>
+    <div class="satz"><span class="satz-nr">(6)</span><span>Übersteigen die Erträge die Aufwendungen, entsteht ein</span><span class="luecke" data-a="Gewinn" onclick="fillS(this)">___________</span><span>, der das</span><span class="luecke" data-a="Eigenkapital" onclick="fillS(this)">___________</span><span>erhöht.</span></div>
+  </div>
+  <div style="margin-top:1rem">
+    <button class="btn p" onclick="chkL()">Überprüfen</button>
+    <button class="btn" onclick="rstL()">Zurücksetzen</button>
+  </div>
+  <div class="fb" id="fb1"></div>
+  <div id="nx1" style="margin-top:.75rem;display:none"><button class="btn p" onclick="go('ex2',document.querySelectorAll('.nb')[2])">Weiter →</button></div>
+</div>
+
+<div class="pg" id="pg-ex2">
+  <div class="prog"><div class="ps done"></div><div class="ps done"></div><div class="ps"></div></div>
+  <div class="etitle">Übung 2 – Zuordnung</div>
+  <div class="esub">Klicke einen Geschäftsvorfall an (er hebt sich blau hervor), dann klicke auf die richtige Spalte.</div>
+  <div class="gf-pool" id="spool">
+    <button class="gf-btn" data-a="er" onclick="selS(this)">Verkauf fertiger Erzeugnisse</button>
+    <button class="gf-btn" data-a="aw" onclick="selS(this)">Zahlung von Löhnen und Gehältern</button>
+    <button class="gf-btn" data-a="er" onclick="selS(this)">Einnahme einer Vermittlungsprovision (für die Vermittlung eines Geschäfts)</button>
+    <button class="gf-btn" data-a="aw" onclick="selS(this)">Abschreibung einer Maschine (Wertverlust durch Nutzung)</button>
+    <button class="gf-btn" data-a="er" onclick="selS(this)">Eingang von Zinsen auf das Bankguthaben</button>
+    <button class="gf-btn" data-a="aw" onclick="selS(this)">Verbrauch von Rohstoffen im Fertigungsprozess</button>
+    <button class="gf-btn" data-a="er" onclick="selS(this)">Erhalt einer Steuererstattung vom Finanzamt</button>
+    <button class="gf-btn" data-a="aw" onclick="selS(this)">Zahlung der Miete für die Betriebsräume</button>
+  </div>
+  <div class="targets">
+    <div class="tgt aw" onclick="dropS('aw')"><div class="tt">🔴 A – Aufwendung</div><div class="placed" id="pl-aw"></div></div>
+    <div class="tgt er" onclick="dropS('er')"><div class="tt">🟢 E – Ertrag</div><div class="placed" id="pl-er"></div></div>
+  </div>
+  <button class="btn p" onclick="chkS()">Überprüfen</button>
+  <button class="btn" onclick="rstS()">Zurücksetzen</button>
+  <div class="fb" id="fb2"></div>
+  <div id="nx2" style="margin-top:.75rem;display:none"><button class="btn p" onclick="go('ex3',document.querySelectorAll('.nb')[3])">Weiter →</button></div>
+</div>
+
+<div class="pg" id="pg-ex3">
+  <div class="prog"><div class="ps done"></div><div class="ps done"></div><div class="ps done"></div></div>
+  <div class="etitle">Übung 3 – Multiple Choice</div>
+  <div class="esub">Wähle die richtige Antwort — nur eine ist korrekt.</div>
+  <div id="mc"></div>
+  <div id="sc" style="display:none"></div>
+</div>
+
+<script>
+var selChip=null,selSort=null;
+function selC(el){document.querySelectorAll('#chips .wortbtn').forEach(c=>c.classList.remove('selected'));selChip=el;el.classList.add('selected');}
+function fillS(slot){if(!selChip)return;if(slot.dataset.filled){document.querySelectorAll('#chips .wortbtn').forEach(c=>{if(c.dataset.w===slot.dataset.filled)c.classList.remove('used');});}slot.textContent=selChip.dataset.w;slot.dataset.filled=selChip.dataset.w;slot.classList.add('filled');slot.classList.remove('correct','wrong');selChip.classList.add('used');selChip.classList.remove('selected');selChip=null;}
+function chkL(){var slots=document.querySelectorAll('.luecke'),ok=0;slots.forEach(s=>{if(!s.dataset.filled)return;if(s.dataset.filled===s.dataset.a){s.classList.add('correct');s.classList.remove('wrong');ok++;}else{s.classList.add('wrong');s.classList.remove('correct');}});var fb=document.getElementById('fb1'),total=slots.length;if(ok===total){fb.textContent='Alle '+ok+' Lücken richtig!';fb.className='fb ok';document.getElementById('nx1').style.display='block';}else{fb.textContent=ok+' von '+total+' richtig — rot markierte Lücken korrigieren.';fb.className='fb err';}}
+function rstL(){document.querySelectorAll('.luecke').forEach(s=>{s.textContent='___________';delete s.dataset.filled;s.className='luecke';});document.querySelectorAll('#chips .wortbtn').forEach(c=>c.classList.remove('used','selected'));document.getElementById('fb1').className='fb';selChip=null;}
+function selS(el){document.querySelectorAll('#spool .gf-btn').forEach(c=>c.classList.remove('selected'));selSort=el;el.classList.add('selected');}
+function dropS(tgt){if(!selSort||selSort.dataset.placed)return;var pl=document.getElementById('pl-'+tgt);var ch=document.createElement('button');ch.className='pc';ch.textContent=selSort.textContent;ch.dataset.a=selSort.dataset.a;ch.dataset.t=tgt;var orig=selSort;ch.onclick=function(){delete orig.dataset.placed;orig.classList.remove('used','selected');this.remove();};pl.appendChild(ch);selSort.dataset.placed='y';selSort.classList.remove('selected');selSort.classList.add('used');selSort=null;}
+function chkS(){var all=true,n=0;document.querySelectorAll('.placed .pc').forEach(pc=>{n++;if(pc.dataset.a===pc.dataset.t)pc.style.outline='2px solid #3B6D11';else{pc.style.outline='2px solid #E24B4A';all=false;}});var total=document.querySelectorAll('#spool .gf-btn').length;var fb=document.getElementById('fb2');if(n<total){fb.textContent='Bitte alle Geschäftsvorfälle zuordnen.';fb.className='fb err';return;}if(all){fb.textContent='Alle richtig!';fb.className='fb ok';document.getElementById('nx2').style.display='block';}else{fb.textContent='Einige falsch — rot umrandete bitte korrigieren.';fb.className='fb err';}}
+function rstS(){document.getElementById('pl-aw').innerHTML='';document.getElementById('pl-er').innerHTML='';document.querySelectorAll('#spool .gf-btn').forEach(c=>{delete c.dataset.placed;c.classList.remove('used','selected');});document.getElementById('fb2').className='fb';selSort=null;}
+var mc=[{q:"Wo wird ein Aufwand gebucht?",o:["Im Haben des Aufwandskontos","Im Soll des Aufwandskontos","Im Soll des Ertragskontos","Im Haben des EK-Kontos"],a:1,e:"Aufwendungen werden im Soll des Aufwandskontos gebucht — sie mindern das Eigenkapital."},{q:"Ein Unternehmen zahlt 30.000 € Miete per Bank. Was passiert mit dem Eigenkapital?",o:["Es steigt um 30.000 €","Es bleibt unverändert","Es sinkt um 30.000 €","Es wird auf ein Ertragskonto gebucht"],a:2,e:"Die Mietzahlung ist ein Aufwand — das Vermögen (Bank) sinkt, ohne dass eine Schuld wegfällt. Das Eigenkapital sinkt."},{q:"Welcher Geschäftsvorfall ist ein Ertrag?",o:["Abschreibung einer Maschine","Zahlung von Löhnen","Verbrauch von Rohstoffen","Vereinnahmung von Guthabenzinsen"],a:3,e:"Guthabenzinsen erhöhen das Vermögen ohne neue Schuld → EK steigt → Ertrag, Buchung im Haben."},{q:"Erträge 905.100 € — Aufwendungen 734.600 €. Was folgt?",o:["Verlust 170.500 €, EK sinkt","Gewinn 170.500 €, EK steigt","Keine Auswirkung auf EK","EK sinkt um 905.100 €"],a:1,e:"Erträge > Aufwendungen → Gewinn 170.500 €. Das Eigenkapital steigt um diesen Betrag."},{q:"Welches Konto ist ein Erfolgskonto?",o:["Bank","Forderungen a. LL","Umsatzerlöse","Verbindlichkeiten a. LL"],a:2,e:"Umsatzerlöse sind ein Ertragskonto (Erfolgskonto). Bank und Forderungen sind Aktivkonten, Verbindlichkeiten ein Passivkonto."},{q:"Warum sinkt das EK, wenn Aufwendungen anfallen?",o:["Weil eine neue Schuld entsteht","Weil Vermögen abfließt ohne dass eine Schuld wegfällt","Weil das EBK belastet wird","Weil der Gewinn steigt"],a:1,e:"Aufwendungen reduzieren das Vermögen (z. B. Bank sinkt bei Gehaltszahlung), ohne dass gleichzeitig eine Schuld wegfällt — deshalb sinkt das EK."},{q:"Ein Unternehmen hat Erträge von 200.000 € und Aufwendungen von 250.000 €. Was folgt?",o:["Gewinn 50.000 €, EK steigt","Verlust 50.000 €, EK sinkt","EK bleibt unverändert","Gewinn 450.000 €"],a:1,e:"Aufwendungen > Erträge → Verlust 50.000 €. Das Eigenkapital sinkt um diesen Betrag."}];
+var ma=new Array(mc.length).fill(null);
+function buildMC(){var c=document.getElementById('mc');c.innerHTML='';mc.forEach((d,i)=>{var card=document.createElement('div');card.className='qc';card.innerHTML='<div class="qnr">Frage '+(i+1)+' von '+mc.length+'</div><div class="qt">'+d.q+'</div>'+d.o.map((o,j)=>'<button class="opt" onclick="pick('+i+','+j+')">'+o+'</button>').join('')+'<div class="ex" id="ex'+i+'"></div>';c.appendChild(card);});}
+function pick(qi,oi){if(ma[qi]!==null)return;ma[qi]=oi;var cards=document.querySelectorAll('#mc .qc');cards[qi].querySelectorAll('.opt').forEach((b,j)=>{if(j===mc[qi].a)b.className='opt c';else if(j===oi)b.className='opt w';else b.className='opt d';});var ex=document.getElementById('ex'+qi);ex.textContent=mc[qi].e;ex.className='ex '+(oi===mc[qi].a?'ok':'err');if(ma.every(a=>a!==null))showSc();}
+function showSc(){var ok=ma.filter((a,i)=>a===mc[i].a).length;var pct=Math.round(ok/mc.length*100);var sc=document.getElementById('sc');sc.style.display='block';sc.innerHTML='<div class="sw"><div class="sn">'+ok+'/'+mc.length+'</div><div class="sl">'+pct+' % richtig</div><div class="sm">'+(pct===100?'Ausgezeichnet!':pct>=70?'Gut gemacht!':'Theorie nochmal anschauen.')+'</div><button class="btn" onclick="rstMC()">Neu versuchen</button><button class="btn p" onclick="sendPrompt(\'KP 1 abgeschlossen\')">Abschließen ↗</button></div>';}
+function rstMC(){ma=new Array(mc.length).fill(null);document.getElementById('sc').style.display='none';buildMC();}
+function go(id,btn){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));document.getElementById('pg-'+id).classList.add('on');document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');if(id==='ex3'&&!document.getElementById('mc').children.length)buildMC();}
+</script>
